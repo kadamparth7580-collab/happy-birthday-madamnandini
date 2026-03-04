@@ -16,8 +16,13 @@ body {
     overflow-x: hidden;
     color: #444;
 }
+
+/* Sections */
 section { padding: 80px 20px; }
-h1 { font-size: 3em; margin-top: 120px; }
+
+h1 { font-size: 3em; margin-top: 100px; }
+
+/* Memory Boxes */
 .memory {
     background: white;
     max-width: 600px;
@@ -26,13 +31,20 @@ h1 { font-size: 3em; margin-top: 120px; }
     border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
 }
+
+/* Gallery */
 .gallery img {
     width: 220px;
     height: 260px;
     object-fit: cover;
     margin: 15px;
     border-radius: 20px;
+    transition: 0.4s;
 }
+
+.gallery img:hover { transform: scale(1.05); }
+
+/* Letter */
 .letter {
     background: white;
     max-width: 750px;
@@ -43,6 +55,8 @@ h1 { font-size: 3em; margin-top: 120px; }
     font-size: 1.15em;
     line-height: 1.9em;
 }
+
+/* Button */
 button {
     padding: 15px 35px;
     border-radius: 30px;
@@ -53,10 +67,36 @@ button {
     cursor: pointer;
     margin-top: 40px;
 }
+
+button:hover { background: #ff6fb5; }
+
+/* Floating Blinking Hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    pointer-events: none;
+    z-index: 9999;
+    animation: floatUp 6s linear forwards, blink 1.5s ease-in-out infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-110vh); opacity: 0; }
+}
+
+@keyframes blink {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
 </style>
 </head>
 
 <body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
 
 <section>
     <h1>Happy Birthday Nandini 💗</h1>
@@ -82,25 +122,57 @@ button {
 <section>
     <h2>Something I Need To Say 💌</h2>
     <div class="letter">
-        Nandini,
+        Nandini,<br><br>
 
-        I don’t think you truly realize how special you are.
-        You make things lighter just by being there.
-        You care deeply, you protect strongly,
-        and you balance softness and boldness so beautifully.
+        You are one of the softest yet strongest people I know.
+        Your presence makes everything calmer.
+        Your smile makes everything brighter.<br><br>
+
+        Thank you for every laugh,
+        every late night talk,
+        and every moment you stayed.<br><br>
 
         I’m really grateful for you.
-        And I always will be.
+        And I always will be.<br><br>
 
         Happy Birthday 💗
     </div>
 </section>
 
 <section>
-    <button onclick="alert('I’m always on your side. Always. 💖')">
-        One Last Thing 💝
-    </button>
+    <button onclick="finalMessage()">One Last Thing 💝</button>
 </section>
+
+<script>
+function finalMessage() {
+    alert("No matter what happens, I’m always on your side. Always. 💖");
+}
+
+/* Create Floating Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+/* Start hearts after page loads */
+window.onload = function() {
+    setInterval(createHeart, 400);
+};
+
+/* Music play on first interaction */
+document.addEventListener("click", function () {
+    const music = document.getElementById("bgMusic");
+    if (music.paused) {
+        music.play().catch(error => console.log("Autoplay blocked"));
+    }
+}, { once: true });
+</script>
 
 </body>
 </html>
