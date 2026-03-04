@@ -16,13 +16,9 @@ body {
     overflow-x: hidden;
     color: #444;
 }
-
-/* Sections */
 section { padding: 80px 20px; }
-
 h1 { font-size: 3em; margin-top: 100px; }
 
-/* Memory Boxes */
 .memory {
     background: white;
     max-width: 600px;
@@ -32,7 +28,6 @@ h1 { font-size: 3em; margin-top: 100px; }
     box-shadow: 0 10px 30px rgba(0,0,0,0.1);
 }
 
-/* Gallery */
 .gallery img {
     width: 220px;
     height: 260px;
@@ -44,7 +39,6 @@ h1 { font-size: 3em; margin-top: 100px; }
 
 .gallery img:hover { transform: scale(1.05); }
 
-/* Letter */
 .letter {
     background: white;
     max-width: 750px;
@@ -56,7 +50,6 @@ h1 { font-size: 3em; margin-top: 100px; }
     line-height: 1.9em;
 }
 
-/* Button */
 button {
     padding: 15px 35px;
     border-radius: 30px;
@@ -67,10 +60,8 @@ button {
     cursor: pointer;
     margin-top: 40px;
 }
-
 button:hover { background: #ff6fb5; }
 
-/* Floating Blinking Hearts */
 .heart {
     position: fixed;
     bottom: -20px;
@@ -93,7 +84,6 @@ button:hover { background: #ff6fb5; }
 
 <body>
 
-<!-- Background Music -->
 <audio id="bgMusic" loop>
     <source src="song.mp3" type="audio/mpeg">
 </audio>
@@ -123,18 +113,14 @@ button:hover { background: #ff6fb5; }
     <h2>Something I Need To Say 💌</h2>
     <div class="letter">
         Nandini,<br><br>
-
         You are one of the softest yet strongest people I know.
         Your presence makes everything calmer.
         Your smile makes everything brighter.<br><br>
-
         Thank you for every laugh,
         every late night talk,
         and every moment you stayed.<br><br>
-
         I’m really grateful for you.
         And I always will be.<br><br>
-
         Happy Birthday 💗
     </div>
 </section>
@@ -148,28 +134,24 @@ function finalMessage() {
     alert("No matter what happens, I’m always on your side. Always. 💖");
 }
 
-/* Create Floating Hearts */
 function createHeart() {
     const heart = document.createElement("div");
-    heart.className = "heart";
+    heart.classList.add("heart");
     heart.innerHTML = "💗";
     heart.style.left = Math.random() * 100 + "vw";
     heart.style.fontSize = (Math.random() * 25 + 15) + "px";
     document.body.appendChild(heart);
-
     setTimeout(() => heart.remove(), 6000);
 }
 
-/* Start hearts after page loads */
 window.onload = function() {
     setInterval(createHeart, 400);
 };
 
-/* Music play on first interaction */
 document.addEventListener("click", function () {
     const music = document.getElementById("bgMusic");
     if (music.paused) {
-        music.play().catch(error => console.log("Autoplay blocked"));
+        music.play();
     }
 }, { once: true });
 </script>
